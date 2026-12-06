@@ -12,15 +12,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $cantidad = filter_var($_POST["cantidad"], FILTER_VALIDATE_INT);
 
     // Validaciones PHP
-    if (
-        !$id_cliente ||
-        !$id_producto ||
-        !$cantidad ||
-        $cantidad <= 0
-    ) {
-        $mensaje = "Error: revisa los datos ingresados.";
-    } else {
+    if ($id_cliente === false || $id_cliente <= 0) {
+        $mensaje = "Error: selecciona un cliente válido.";
 
+    } elseif ($id_producto === false || $id_producto <= 0) {
+        $mensaje = "Error: selecciona un producto válido.";
+
+    } elseif ($cantidad === false || $cantidad <= 0) {
+        $mensaje = "Error: ingresa una cantidad válida mayor que cero.";
+
+    } else {
         try {
 
             // Iniciar transacción
@@ -236,7 +237,7 @@ $resultado = $conexion->query(
     <form method="POST">
 
         <label>Cliente:</label>
-        <select name="id_cliente" required>
+        <select name="id_cliente">
             <option value="">Seleccionar cliente</option>
 
             <?php while ($cliente = $clientes->fetch_assoc()): ?>
@@ -248,7 +249,7 @@ $resultado = $conexion->query(
         </select>
 
         <label>Producto:</label>
-        <select name="id_producto" required>
+        <select name="id_producto">
             <option value="">Seleccionar producto</option>
 
             <?php while ($producto = $productos->fetch_assoc()): ?>
@@ -265,8 +266,7 @@ $resultado = $conexion->query(
         <input
             type="number"
             name="cantidad"
-            min="1"
-            required
+            
         >
 
         <button type="submit">Registrar compra</button>
